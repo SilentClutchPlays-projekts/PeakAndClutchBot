@@ -44,11 +44,15 @@ export function buildFarmPlan({
   }
 
   const harvestTargets = [];
+  const plantingTargets = [];
   for (const farmland of area.positions) {
     const cropPosition = { x: farmland.x, y: farmland.y + 1, z: farmland.z };
     const cropBlock = world.getBlock(cropPosition);
+    if (!cropBlock) continue;
     if (isMatureCrop(cropBlock, crop)) {
       harvestTargets.push({ farmland, crop: cropPosition });
+    } else if (cropBlock.name === 'air') {
+      plantingTargets.push({ farmland, crop: cropPosition });
     }
   }
 
@@ -56,6 +60,7 @@ export function buildFarmPlan({
     crop: cropName,
     area,
     harvestTargets,
+    plantingTargets,
     resourceNames: getCropResourceNames(crop),
     plantingItem: crop.plantingItem,
     replant: Boolean(replant)

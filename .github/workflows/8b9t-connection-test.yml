@@ -1,0 +1,71 @@
+name: 8b9t.xyz connection test
+
+on:
+  workflow_dispatch:
+    inputs:
+      bot_username:
+        description: Offline-mode username for the test bot
+        required: true
+        default: PeakClutchTest
+        type: string
+      duration_minutes:
+        description: How long to keep the test connection open
+        required: true
+        default: "5"
+        type: choice
+        options:
+          - "2"
+          - "5"
+          - "10"
+
+permissions:
+  contents: read
+
+jobs:
+  connect:
+    name: Install, validate and connect to 8b9t.xyz
+    runs-on: ubuntu-latest
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: bot
+    env:
+      BOT_HEADLESS: "1"
+      BOT_HOST: 8b9t.xyz
+      BOT_PORT: "25565"
+      BOT_VERSION: 1.12.2
+      BOT_AUTH: offline
+      BOT_MODE: ANARCHY
+      BOT_USERNAME: ${{ inputs.bot_username }}
+      BOT_TEST_DURATION_MINUTES: ${{ inputs.duration_minutes }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Enforce 200 MB node_modules budget
+        run: |
+          size_mb="$(du -sm node_modules | cut -f1)"
+          echo "Installed node_modules size: ${size_mb} MB"
+          if [ "$size_mb" -gt 200 ]; then
+            echo "::error::node_modules is larger than the 200 MB project budget."
+            exit 1
+          fi
+
+      - name: Check all JavaScript files
+        run: npm run check
+
+      - name: Run offline unit and smoke tests
+        run: |
+          npm test
+          npm run smoke
+
+      - name: Connect bot to 8b9t.xyz
+        run: npm start

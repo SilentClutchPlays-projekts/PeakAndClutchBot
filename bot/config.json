@@ -2,17 +2,36 @@
   "connection": {
     "host": "",
     "port": 25565,
-    "version": "auto",
+    "version": "1.12.2",
     "auth": "offline",
-    "username": "PeakAndClutchBot"
+    "username": "PeakAndClutchBot",
+    "autoReconnect": true,
+    "reconnectInitialMs": 3000,
+    "reconnectMaxMs": 30000
   },
   "mode": "LEGIT",
+  "movement": {
+    "legit": {
+      "tickMs": 65,
+      "stepLength": 0.22
+    },
+    "anarchy": {
+      "tickMs": 50,
+      "stepLength": 0.28
+    },
+    "maxVisited": 3000,
+    "maxRadius": 32
+  },
   "farming": {
     "autoDetectRadius": 3,
     "maxConnectedBlocks": 4096,
     "depositThreshold": 64,
     "storageChest": null,
-    "scanIntervalMs": 500,
+    "scanIntervalMs": 700,
+    "pickupWaitMs": 2500,
+    "digStartDelayMs": 80,
+    "blockUpdateWaitMs": 2500,
+    "plantWaitMs": 2000,
     "replant": true
   }
 }

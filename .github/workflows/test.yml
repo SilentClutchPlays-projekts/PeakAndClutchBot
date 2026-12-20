@@ -1,0 +1,57 @@
+name: Test and syntax audit
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: peakandclutchbot-audit-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  audit:
+    name: Audit code, tests and dependency size
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: bot
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js 24
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Enforce 200 MB node_modules budget
+        run: |
+          size_mb="$(du -sm node_modules | cut -f1)"
+          echo "Installed node_modules size: ${size_mb} MB"
+          if [ "$size_mb" -gt 200 ]; then
+            echo "::error::node_modules is larger than the 200 MB project budget."
+            exit 1
+          fi
+
+      - name: Check JavaScript syntax in every project file
+        run: npm run check
+
+      - name: Run unit tests
+        run: npm test
+
+      - name: Load runtime protocol and Java 1.12.2 data
+        run: npm run smoke
+
+      - name: Verify top-level production dependency tree
+        run: npm ls --depth=0
