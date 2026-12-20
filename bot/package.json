@@ -1,0 +1,23 @@
+{
+  "name": "eakandclutchbot",
+  "version": "0.0.1",
+  "description": "This is SigmaClutch and Peakar's bot.",
+  "homepage": "https://github.com/SilentClutchPlays-projekts/PeakAndClutchBot#readme",
+  "bugs": {
+    "url": "https://github.com/SilentClutchPlays-projekts/PeakAndClutchBot/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/SilentClutchPlays-projekts/PeakAndClutchBot.git"
+  },
+  "license": "ISC",
+  "author": "Peakar&SigmaClutch",
+  "type": "nodejs",
+  "main": "bot.js",
+  "directories": {
+    "lib": "lib"
+  },
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
