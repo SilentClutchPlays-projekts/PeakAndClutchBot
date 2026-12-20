@@ -20,7 +20,8 @@ export class ChunkStore extends EventEmitter {
     if (mcData?.version?.minecraftVersion !== '1.12.2') {
       throw new Error('The custom chunk decoder currently supports Minecraft Java 1.12.2 only.');
     }
-    const maxBlockId = Math.max(0, ...(mcData.blocks ?? []).map((block) => block?.id ?? 0));
+    const blockEntries = Object.values(mcData.blocks ?? {});
+    const maxBlockId = Math.max(0, ...blockEntries.map((block) => Number(block?.id ?? 0)));
     this.globalBitsPerBlock = Math.max(4, Math.ceil(Math.log2((maxBlockId + 1) * 16)));
   }
 
