@@ -32,3 +32,14 @@ test('manual corners create an inclusive bounding cuboid regardless of order', (
   const area = areaFromCorners({ x: 10, y: 65, z: 20 }, { x: 2, y: 64, z: 4 });
   assert.deepEqual(area.bounds, { minX: 2, maxX: 10, minY: 64, maxY: 65, minZ: 4, maxZ: 20 });
 });
+
+test('marks a connected farm as truncated when it exceeds the scan limit', () => {
+  const world = makeWorld([
+    { x: 0, y: 63, z: 0, name: 'farmland' },
+    { x: 1, y: 63, z: 0, name: 'farmland' },
+    { x: 2, y: 63, z: 0, name: 'farmland' }
+  ]);
+  const area = findConnectedFarmland(world, { x: 0, y: 63, z: 0 }, 2);
+  assert.equal(area.positions.length, 2);
+  assert.equal(area.truncated, true);
+});
