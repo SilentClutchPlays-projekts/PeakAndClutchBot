@@ -1,7 +1,7 @@
 {
-  "name": "eakandclutchbot",
+  "name": "peakandclutchbot",
   "version": "0.0.1",
-  "description": "This is SigmaClutch and Peakar's bot.",
+  "description": "A modular Minecraft bot for SigmaClutch and Peakar.",
   "homepage": "https://github.com/SilentClutchPlays-projekts/PeakAndClutchBot#readme",
   "bugs": {
     "url": "https://github.com/SilentClutchPlays-projekts/PeakAndClutchBot/issues"
@@ -12,12 +12,12 @@
   },
   "license": "ISC",
   "author": "Peakar&SigmaClutch",
-  "type": "nodejs",
+  "type": "module",
   "main": "bot.js",
-  "directories": {
-    "lib": "lib"
+  "engines": {
+    "node": ">=24"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "start": "node bot.js"
   }
 }
