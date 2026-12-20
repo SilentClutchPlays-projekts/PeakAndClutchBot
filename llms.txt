@@ -1,0 +1,2 @@
+All the bot files will be in bot folder and bot folder is in root folder.
+Bot needs to be very very modular and try not to make bigger than 10KB files.
