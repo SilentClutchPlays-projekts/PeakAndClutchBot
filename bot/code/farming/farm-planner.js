@@ -1,7 +1,15 @@
-import { detectFarmArea, areaFromCorners, isFarmland, isInsideBounds } from './area-detector.js';
+import { detectFarmArea, areaFromCorners, isFarmland } from './area-detector.js';
 import { getCrop, getCropResourceNames, isMatureCrop } from './crops.js';
 
-export function buildFarmPlan({ world, playerPosition, cropName, corners = null, radius = 3, maxBlocks = 4096, replant = true }) {
+export function buildFarmPlan({
+  world,
+  playerPosition,
+  cropName,
+  corners = null,
+  radius = 3,
+  maxBlocks = 4096,
+  replant = true
+}) {
   const crop = getCrop(cropName);
   let area;
 
@@ -12,20 +20,26 @@ export function buildFarmPlan({ world, playerPosition, cropName, corners = null,
     const volume = (bounds.maxX - bounds.minX + 1)
       * (bounds.maxY - bounds.minY + 1)
       * (bounds.maxZ - bounds.minZ + 1);
-    if (volume > maxBlocks) throw new Error(`Farm area is too large (${volume} blocks; limit ${maxBlocks}).`);
+
+    if (volume > maxBlocks) {
+      throw new Error(`Farm area is too large (${volume} blocks; limit ${maxBlocks}).`);
+    }
 
     for (let x = bounds.minX; x <= bounds.maxX; x += 1) {
-      for (let y = bounds.minY}; y <= bounds.maxY; y += 1) {
-        for (let z = bounds.minZ ; z <= bounds.maxZ; z += 1) {
+      for (let y = bounds.minY; y <= bounds.maxY; y += 1) {
+        for (let z = bounds.minZ; z <= bounds.maxZ; z += 1) {
           const position = { x, y, z };
           if (isFarmland(world.getBlock(position))) positions.push(position);
         }
       }
     }
+
     area = { ...explicit, positions, farmlandCount: positions.length };
   } else {
     const detected = detectFarmArea(world, playerPosition, radius, maxBlocks);
-    if (!detected) throw new Error(`No farmland found within ${radius} blocks of the bot.`);
+    if (!detected) {
+      throw new Error(`No farmland found within ${radius} blocks of the bot.`);
+    }
     area = { ...detected, farmlandCount: detected.positions.length };
   }
 
