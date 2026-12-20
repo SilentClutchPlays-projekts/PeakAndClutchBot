@@ -141,9 +141,11 @@ test('decodes global-palette values that cross packed 32-bit word boundaries', (
 
 test('rejects truncated palette and packed section payloads', () => {
   const world = new ChunkStore(data, 0);
+  // Valid palette header and expected long-count, but no packed long data.
+  const truncated = Buffer.from([4, 1, 0, 0x80, 0x02]);
   assert.throws(() => world.loadChunk({
-    x: 0, z: 0, groundUp: true, bitMap: 1, chunkData: Buffer.alloc(20)
-  }), /ended while reading|truncated/i);
+    x: 0, z: 0, groundUp: true, bitMap: 1, chunkData: truncated
+  }), /ended while reading packed block states/i);
 });
 
 test('unloads a chunk from the world cache', () => {
