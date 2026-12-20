@@ -1,6 +1,6 @@
 {
   "name": "peakandclutchbot",
-  "version": "0.0.2",
+  "version": "0.0.3",
   "description": "A modular Minecraft Java bot with a custom engine and lightweight protocol/data dependencies.",
   "homepage": "https://github.com/SilentClutchPlays-projekts/PeakAndClutchBot#readme",
   "bugs": {
@@ -20,7 +20,8 @@
   "scripts": {
     "start": "node bot.js",
     "test": "node --test",
-    "check": "find . -name \"*.js\" -not -path \"./node_modules/*\" -print0 | xargs -0 -n1 node --check"
+    "check": "find . -name \"*.js\" -not -path \"./node_modules/*\" -print0 | xargs -0 -n1 node --check",
+    "postinstall": "node scripts/prune-minecraft-data.js"
   },
   "dependencies": {
     "minecraft-data": "^3.120.0",

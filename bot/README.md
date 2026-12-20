@@ -16,6 +16,8 @@ npm install
 npm start
 ```
 
+The `postinstall` step automatically removes unused Bedrock version datasets from the installed `minecraft-data` package. The bot is Java Edition-only, so all Java data and shared protocol indexes are retained. The npm download may still briefly unpack the full upstream dataset before pruning, but the final `node_modules` footprint should be substantially smaller.
+
 Or run `./start.sh` from any directory. Edit `config.json` first and set `connection.host`, port, authentication mode and username.
 
 For Microsoft-authenticated accounts, set `connection.auth` to `microsoft`. The protocol library will run its Microsoft sign-in flow. Use `offline` only for servers that allow offline-mode accounts.
