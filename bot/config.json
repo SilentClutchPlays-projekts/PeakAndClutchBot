@@ -1,0 +1,18 @@
+{
+  "connection": {
+    "host": "",
+    "port": 25565,
+    "version": "auto",
+    "auth": "offline",
+    "username": "PeakAndClutchBot"
+  },
+  "mode": "LEGIT",
+  "farming": {
+    "autoDetectRadius": 3,
+    "maxConnectedBlocks": 4096,
+    "depositThreshold": 64,
+    "storageChest": null,
+    "scanIntervalMs": 500,
+    "replant": true
+  }
+}
