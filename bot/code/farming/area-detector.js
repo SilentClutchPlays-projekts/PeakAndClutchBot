@@ -46,29 +46,38 @@ export function isInsideBounds(position, bounds) {
 
 export function findConnectedFarmland(world, seed, maxBlocks = 4096) {
   if (!isFarmland(blockAt(world, seed))) return { positions: [], bounds: null, truncated: false };
+  if (!Number.isInteger(maxBlocks) || maxBlocks < 1) {
+    throw new TypeError('maxBlocks must be a positive integer.');
+  }
 
   const queue = [seed];
   const visited = new Set([keyOf(seed)]);
   const positions = [];
+  let truncated = false;
 
   for (let cursor = 0; cursor < queue.length; cursor += 1) {
     const current = queue[cursor];
     positions.push(current);
-    if (positions.length >= maxBlocks) break;
 
     for (const [dx, dz] of NEIGHBOURS) {
       const next = { x: current.x + dx, y: current.y, z: current.z + dz };
       const key = keyOf(next);
       if (visited.has(key)) continue;
       visited.add(key);
-      if (isFarmland(blockAt(world, next))) queue.push(next);
+      if (!isFarmland(blockAt(world, next))) continue;
+
+      if (queue.length >= maxBlocks) {
+        truncated = true;
+        continue;
+      }
+      queue.push(next);
     }
   }
 
   return {
     positions,
     bounds: getBounds(positions),
-    truncated: queue.length > positions.length
+    truncated
   };
 }
 
